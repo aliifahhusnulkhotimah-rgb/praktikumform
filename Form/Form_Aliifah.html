@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Transaksi Pulsa & Paket Data</title>
+    <style>
+        /* Gaya dasar agar formulir terlihat lebih rapi (opsional) */
+        .container {
+            max-width: 400px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+        .input-box {
+            margin-bottom: 15px;
+        }
+        .input-box label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .input-box input, .input-box select {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .button-group {
+            text-align: right;
+            margin-top: 20px;
+        }
+        .button-group button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+        .required {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <ul>
+                <li><a href="#">Beli Pulsa</a></li>
+                <li><a href="#">Beli Paket Data</a></li>
+                <li><a href="#">Pembayaran</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section class="container">
+            <h2>Transaksi Pulsa/Paket Data</h2>
+            <form action="#" method="POST" class="form">
+
+                <fieldset>
+                    <legend>Informasi Pelanggan</legend>
+                    
+                    <div class="input-box">
+                        <label for="phone-number">Nomor HP Tujuan <span class="required">*</span></label>
+                        <input type="tel" id="phone-number" placeholder="Contoh: 081234567890" name="phone-number" required pattern="08[0-9]{8,12}" title="Masukkan nomor HP yang valid, diawali 08.">
+                    </div>
+
+                    <div class="input-box">
+                        <label for="provider">Operator Seluler</label>
+                        <select name="provider" id="provider">
+                            <option value="" disabled selected>Pilih Operator (Opsional)</option>
+                            <option value="telkomsel">Telkomsel</option>
+                            <option value="indosat">Indosat Ooredoo</option>
+                            <option value="xl">XL Axiata</option>
+                            <option value="tri">Tri</option>
+                            <option value="smartfren">Smartfren</option>
+                        </select>
+                    </div>
+                </fieldset>
+                
+                <fieldset>
+                    <legend>Pilih Produk</legend>
+
+                    <div class="input-box">
+                        <label for="product-type">Jenis Produk <span class="required">*</span></label>
+                        <select name="product-type" id="product-type" required>
+                            <option value="" disabled selected>Pilih Jenis Produk</option>
+                            <option value="pulsa">Pulsa Reguler</option>
+                            <option value="data">Paket Data Internet</option>
+                            <option value="voucher">Voucher Game</option>
+                            <option value="pln">Token PLN (Tambahan)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-box">
+                        <label for="nominal">Pilih Nominal/Paket <span class="required">*</span></label>
+                        <select name="nominal" id="nominal" required>
+                            <option value="" disabled selected>Pilih Nominal/Paket...</option>
+                            <option value="10000">Pulsa Rp 10.000</option>
+                            <option value="25000">Pulsa Rp 25.000</option>
+                            <option value="50000">Pulsa Rp 50.000</option>
+                            </select>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Konfirmasi Pembayaran</legend>
+
+                    <div class="input-box">
+                        <label for="payment-method">Metode Pembayaran <span class="required">*</span></label>
+                        <select name="payment-method" id="payment-method" required>
+                            <option value="" disabled selected>Pilih Metode Pembayaran</option>
+                            <option value="saldo">Saldo Akun</option>
+                            <option value="bank_transfer">Transfer Bank (Virtual Account)</option>
+                            <option value="ewallet">E-Wallet (OVO/GOPAY/Dana)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-box">
+                        <label for="confirm-email">Email Konfirmasi (Opsional)</label>
+                        <input type="email" id="confirm-email" placeholder="contoh@email.com" name="confirm-email">
+                    </div>
+                </fieldset>
+                
+                <div class="input-box button-group">
+                    <button type="submit" class="btn btn-primary">Bayar Sekarang</button>
+                    <button type="reset" class="btn btn-secondary">Batalkan</button>
+                </div>
+
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Layanan Pulsa Cepat</p>
+    </footer>
+</body>
+</html>
